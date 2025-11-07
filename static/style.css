@@ -1,0 +1,99 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffb6c1, #dda0dd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: "Comic Sans MS", cursive;
+}
+
+.container {
+  text-align: center;
+  position: relative;
+}
+
+/* --- BOTÓN PRINCIPAL --- */
+#loveButton {
+  background: linear-gradient(90deg, #ff69b4, #ff85c1);
+  border: none;
+  color: white;
+  padding: 15px 25px;
+  font-size: 1.3rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(255, 105, 180, 0.5);
+}
+
+/* Efecto al pasar el mouse */
+#loveButton:hover {
+  transform: scale(1.1);
+  background: linear-gradient(90deg, #ff85c1, #ffb6c1);
+}
+
+/* Efecto de latido */
+.pulse {
+  animation: pulse 0.6s ease;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    background: linear-gradient(90deg, #ff69b4, #ff85c1);
+  }
+  50% {
+    transform: scale(1.2);
+    background: linear-gradient(90deg, #ffa6c9, #ffc1e3);
+    box-shadow: 0 0 25px rgba(255, 182, 193, 0.8);
+  }
+  100% {
+    transform: scale(1);
+    background: linear-gradient(90deg, #ff69b4, #ff85c1);
+  }
+}
+
+/* --- MENSAJE CENTRAL --- */
+#message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 25px 35px;
+  border-radius: 25px;
+  font-size: 1.4rem;
+  color: #d63384;
+  box-shadow: 0 0 15px rgba(255, 182, 193, 0.6);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+#message.show {
+  opacity: 1;
+}
+
+.hidden {
+  display: none;
+}
+
+/* --- FLORES CAYENDO --- */
+.flower {
+  position: absolute;
+  top: -50px;
+  font-size: 1.5rem;
+  animation: fallDown 5s linear infinite;
+}
+
+@keyframes fallDown {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}

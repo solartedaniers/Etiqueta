@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorpresa 💖</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffb6c1, #ffd1dc);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      text-align: center;
+      transition: background 1s ease;
+    }
+
+    /* Emoji gigante animado */
+    h1 {
+      font-size: 7em;
+      animation: float 3s ease-in-out infinite;
+      margin: 0;
+      z-index: 1;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .message {
+      font-size: 1.8em;
+      color: #d63384;
+      font-weight: bold;
+      margin-top: 25px;
+      text-shadow: 0 0 10px #fff, 0 0 20px #ff69b4;
+      animation: pulse 2s infinite;
+      z-index: 1;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); color: #d63384; }
+      50% { transform: scale(1.1); color: #ff1493; }
+      100% { transform: scale(1); color: #d63384; }
+    }
+
+    button {
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      margin-top: 45px;
+      font-size: 1.3em;
+      border-radius: 35px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+      transition: transform 0.2s ease, background-color 0.3s;
+      z-index: 2;
+    }
+
+    button:hover {
+      background-color: #ff1493;
+      transform: scale(1.05);
+    }
+
+    /* Corazones flotantes */
+    .floating-hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: 0;
+      color: #ff69b4;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+    }
+
+    /* Flores cayendo */
+    .flower {
+      position: absolute;
+      top: -50px;
+      font-size: 2em;
+      animation: fallDown 6s linear forwards;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Mensaje romántico */
+    #romantic-message {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2em;
+      color: #fff;
+      text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493;
+      background: rgba(255, 105, 180, 0.8);
+      padding: 20px 40px;
+      border-radius: 20px;
+      opacity: 0;
+      z-index: 3;
+      transition: opacity 1s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="hearts"></div>
+  <h1 id="emoji">😜</h1>
+  <div class="message">💥 Para que ya no me pelees tanto 😜 💥</div>
+  <button id="changeButton">Haz clic aquí 💖</button>
+  <div id="romantic-message"></div>
+
+  <!-- Sonido de campanillas -->
+  <audio id="chimeSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_27c44b49df.mp3?filename=magic-bell-86983.mp3"></audio>
+
+  <script>
+    const emojiElement = document.getElementById("emoji");
+    const emojis = ["😜", "😍", "😎", "😂", "🤩", "😘", "😇", "😁", "😏", "🥰", "😚", "😉", "🫶", "💋"];
+    const heartsContainer = document.getElementById("hearts");
+    const romanticMessage = document.getElementById("romantic-message");
+    const chimeSound = document.getElementById("chimeSound");
+
+    // Función que crea corazones flotantes
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 20 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    // Corazones infinitos de fondo
+    setInterval(createHeart, 300);
+
+    // Cambiar emoji aleatoriamente
+    function changeEmoji() {
+      const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+      emojiElement.style.opacity = "0";
+      setTimeout(() => {
+        emojiElement.textContent = randomEmoji;
+        emojiElement.style.opacity = "1";
+      }, 300);
+    }
+
+    // Cambia emoji automáticamente cada 2 segundos
+    setInterval(changeEmoji, 2000);
+
+    // Función de flores cayendo
+    function createFlowers() {
+      const flowers = ["🌸", "🌼", "🌹", "🌷", "🌺"];
+      for (let i = 0; i < 20; i++) {
+        const flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+        flower.style.left = Math.random() * 100 + "vw";
+        flower.style.animationDuration = Math.random() * 3 + 4 + "s";
+        document.body.appendChild(flower);
+        setTimeout(() => flower.remove(), 7000);
+      }
+    }
+
+    // Mostrar mensaje romántico
+    function showRomanticMessage() {
+      romanticMessage.textContent = "💞 Para que veas que sí te quiero (poquito...😜 naa mentiras, 😘🌹";
+      romanticMessage.style.opacity = "1";
+      chimeSound.currentTime = 0;
+      chimeSound.play();
+
+      // Cambiar fondo temporalmente
+      document.body.style.background = "linear-gradient(135deg, #ff80bf, #ff99cc)";
+
+      // Animación de flores
+      createFlowers();
+
+      // Ocultar después de 8 segundos
+      setTimeout(() => {
+        romanticMessage.style.opacity = "0";
+        document.body.style.background = "linear-gradient(135deg, #ffb6c1, #ffd1dc)";
+      }, 8000);
+    }
+
+    document.getElementById("changeButton").addEventListener("click", showRomanticMessage);
+  </script>
+</body>
+</html>
